@@ -1,15 +1,13 @@
 # CabanaMD
 
-is a proxy application for molecular dynamics (MD) written
-with the CoPA Cabana Particle Toolkit:
-https://github.com/ECP-copa/Cabana. It was modified directly
-from ExaMiniMD.
+is a proxy application for molecular dynamics (MD) written with the CoPA
+[Cabana Particle Toolkit](https://github.com/ECP-copa/Cabana). It was modified
+directly from ExaMiniMD.
 
-ExaMiniMD is a proxy app and research vehicle for 
-MD using the Kokkos performance portability library
-("KokkosMD"):
-https://github.com/ECP-copa/ExaMiniMD
-https://github.com/kokkos/kokkos
+[ExaMiniMD](https://github.com/ECP-copa/ExaMiniMD) is a proxy app and research
+vehicle for MD using the [Kokkos](https://github.com/kokkos/kokkos)
+performance portability library	("KokkosMD"), where Cabana is a direct extension
+of Kokkos.
 
 ## [Configure, Build, and Test instructions](https://github.com/ECP-copa/CabanaMD/wiki/Build-Instructions)
 
