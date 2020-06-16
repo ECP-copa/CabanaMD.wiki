@@ -1,6 +1,4 @@
-# CabanaMD
-
-is a proxy application for molecular dynamics (MD) written with the CoPA
+CabanaMD is a proxy application for molecular dynamics (MD) written with the CoPA
 [Cabana Particle Toolkit](https://github.com/ECP-copa/Cabana). It was modified
 directly from ExaMiniMD.
 
