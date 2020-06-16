@@ -16,7 +16,7 @@ Build Kokkos, followed by Cabana:
 https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
 
 Build instructions are available for both CPU and GPU. Note that Cabana with
-MPI is required (`-D Cabana_ENABLE_MPI=ON`)
+MPI is required (use `-D Cabana_REQUIRE_MPI=ON` to ensure this).
 
 ## CPU Build
 After building Kokkos and Cabana for CPU:
@@ -64,8 +64,8 @@ cmake \
 ## Optional neural network potential build
 If using the optional neural network potential, additional CMake flags for
 the location of the libnnp library (https://github.com/CompPhysVienna/n2p2)
-and enabling the potential are needed (with one additional optional vector
-length setting and maximum preallocation symmetry function setting):
+and enabling the potential are needed (with additional optional vector
+length setting and maximum symmetry function preallocation setting):
 ```
     -D N2P2_DIR=$N2P2_DIR \
     -D CabanaMD_ENABLE_NNP=ON \
@@ -89,7 +89,7 @@ Once configured, build and install CabanaMD with:
    make -j $BUILD_NUM_THREADS
    make install
 ```
-Ensure installation by checking the installed libraries an headers in CABANAMD_INSTALL_DIR. If tests are enable you can run the Cabana unit test suite with:
+Ensure installation by checking the installed libraries an headers in CABANAMD_INSTALL_DIR. If tests are enable you can run the CabanaMD unit test suite with:
 ```
 ctest
 ```
