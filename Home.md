@@ -11,4 +11,6 @@ MD using the Kokkos performance portability library
 https://github.com/ECP-copa/ExaMiniMD
 https://github.com/kokkos/kokkos
 
+## [Configure, Build, and Test instructions](https://github.com/ECP-copa/CabanaMD/wiki/Build-Instructions)
 
+## [Run instructions](https://github.com/ECP-copa/CabanaMD/wiki/Run-Instructions)
