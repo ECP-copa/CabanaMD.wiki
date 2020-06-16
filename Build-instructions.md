@@ -1,4 +1,4 @@
-The following shows how to configure and build CabanaMD.
+The following shows how to build, configure, and test CabanaMD.
 
 ## Dependencies
 CabanaMD has the following dependencies:
@@ -26,20 +26,24 @@ export KOKKOS_DIR=$HOME/kokkos
 export CABANA_DIR=$HOME/Cabana
 
 cd ./CabanaMD
+export CBNMD_INSTALL_DIR=`pwd`/build/install
 mkdir build
 cd build
 pwd
 cmake \
-    -D CMAKE_PREFIX_PATH="$KOKKOS_DIR;$CABANA_DIR" \
-    -D CabanaMD_ENABLE_Serial=OFF \
-    -D CabanaMD_ENABLE_OpenMP=ON \
-    -D CabanaMD_ENABLE_Cuda=OFF \
+    -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
+    -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
+    -D CabanaMD_REQUIRE_OPENMP=ON \
     -D CabanaMD_VECTORLENGTH=1 \
     \
     .. ;
 make install
 cd ../../
 ```
+CabanaMD will build for all Kokkos enabled backends by default,
+where the optional `CabanaMD_REQUIRE_*` flags can ensure those
+desired were built. The vector length flag sets the `Cabana::AoSoA`
+vector length for all particle properties.
 
 ## GPU Build
 After building Kokkos and Cabana for GPU:
@@ -49,29 +53,43 @@ the GPU build is identical to that above except the options passed to CMake:
 ```
 cmake \
     -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
-    -D CMAKE_PREFIX_PATH="$KOKKOS_DIR;$CABANA_DIR" \
-    -D CabanaMD_ENABLE_Serial=OFF \
-    -D CabanaMD_ENABLE_OpenMP=OFF \
-    -D CabanaMD_ENABLE_Cuda=ON \
+    -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
+    -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
+    -D CabanaMD_REQUIRE_CUDA=ON \
     -D CabanaMD_VECTORLENGTH=32 \
     \
     .. ;
 ```
 
-## Neural network potential build
+## Optional neural network potential build
 If using the optional neural network potential, additional CMake flags for
 the location of the libnnp library (https://github.com/CompPhysVienna/n2p2)
 and enabling the potential are needed (with one additional optional vector
-length setting):
+length setting and maximum preallocation symmetry function setting):
 ```
     -D N2P2_DIR=$N2P2_DIR \
     -D CabanaMD_ENABLE_NNP=ON \
     -D CabanaMD_VECTORLENGTH_NNP=1 \
+    -D CabanaMD_MAXSYMMFUNC_NNP=30 \
 ```
 
-## ArborX neighbor list build
+## Optional ArborX neighbor list build
 If using the optional ArborX library (https://github.com/arborx/ArborX),
-changes to the **Cabana** CMake flags are needed:
+the location of the library must be passed to the **Cabana** (not 
+CabanaMD) CMake:
 ```
     -D CMAKE_PREFIX_PATH="$KOKKOS_DIR;$ARBORX_DIR"
+```
+
+
+## Build, Test, and Install
+
+Once configured, build and install CabanaMD with:
+```
+   make -j $BUILD_NUM_THREADS
+   make install
+```
+Ensure installation by checking the installed libraries an headers in CABANAMD_INSTALL_DIR. If tests are enable you can run the Cabana unit test suite with:
+```
+ctest
 ```
