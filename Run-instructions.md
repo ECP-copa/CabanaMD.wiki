@@ -1,12 +1,13 @@
 CabanaMD compiles both a library (`CabanaMD`) and an executable (`cbnMD`).
 
+## Default runs
 A LAMMPS style input file is the only required input. For example, running with the default (serial) Kokkos backend:
 ```
 export OMP_NUM_THREADS=10
 mpiexec -n 10 build/bin/cbnMD -il input/in.lj
 ```
 
-Both Lennard-Jones (LJ) and Behler-Parinello style neural network potential (NNP) nickel examples are provided within the repository. For example, running LJ with OpenMP:
+Both Lennard-Jones (LJ) and Behler-Parrinello style neural network potential (NNP) nickel examples are provided within the repository. For example, running LJ with OpenMP:
 ```
 export OMP_NUM_THREADS=4
 mpiexec -n 10 build/bin/cbnMD -il input/in.lj --device-type OPENMP
@@ -16,7 +17,7 @@ Or running NNP with CUDA:
 mpiexec -n 4 build/bin/cbnMD -il input/in.nnp --device-type CUDA
 ```
 
-## Other options
+## Command line options
 All command line options can be shown with the `-h` flag:
 ```
 mpiexec -n 1 build/bin/cbnMD -h
@@ -46,3 +47,31 @@ Options:
                                 (PATH = location of directory)
 ```
 This includes options for data layouts, parallelism, and algorithms. Some options are not allowed or not applicable based on underlying optional libraries (see [Build Instructions](https://github.com/ECP-copa/CabanaMD/wiki/Build-instructions)).
+
+## Run capabilities
+
+### Interatomic potentials:
+ * Lennard-Jones
+ * Neural network (Behler-Parrinello)
+
+### Neighbor List
+Using `Cabana::NeighborList`
+ * Verlet list
+ * ArborX based tree list
+ * Full or half lists
+ * 2D or CSR (compressed sparse row) layouts
+
+### Integrator
+ * NVE (constant energy velocity-Verlet)
+
+### Communication
+Using `Cabana::Distributor` and `Cabana::Halo`
+ * MPI
+
+### Binning
+Using `Cabana::LinkedCellList`
+ * Linked cell list spatial sort
+
+### Input:
+ * Restricted LAMMPS input files
+ * Command line options
