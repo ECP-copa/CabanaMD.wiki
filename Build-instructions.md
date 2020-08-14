@@ -5,7 +5,7 @@ CabanaMD has the following dependencies:
 
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
-|CMake      | 3.9+    | Yes      | Build system
+|CMake      | 3.11+    | Yes      | Build system
 |MPI        | GPU Aware if CUDA Enabled | Yes | Message Passing Interface
 |Kokkos     | 3.1.0   | Yes      | Provides portable on-node parallelism
 |Cabana     | master  | Yes      | Performance portable particle algorithms
