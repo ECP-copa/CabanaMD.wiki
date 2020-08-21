@@ -16,7 +16,7 @@ Build Kokkos, followed by Cabana:
 https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
 
 Build instructions are available for both CPU and GPU. Note that Cabana with
-MPI is required (use `-D Cabana_REQUIRE_MPI=ON` to ensure this).
+MPI is required.
 
 ## CPU Build
 After building Kokkos and Cabana for CPU:
@@ -33,17 +33,14 @@ pwd
 cmake \
     -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
     -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
-    -D CabanaMD_REQUIRE_OPENMP=ON \
     -D CabanaMD_VECTORLENGTH=1 \
     \
     .. ;
 make install
 cd ../../
 ```
-CabanaMD will build for all Kokkos enabled backends by default,
-where the optional `CabanaMD_REQUIRE_*` flags can ensure those
-desired were built. The vector length flag sets the `Cabana::AoSoA`
-vector length for all particle properties.
+CabanaMD will build for all Kokkos enabled backends.
+The vector length flag sets the `Cabana::AoSoA` vector length for all particle properties.
 
 ## GPU Build
 After building Kokkos and Cabana for GPU:
@@ -55,7 +52,6 @@ cmake \
     -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
     -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
     -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
-    -D CabanaMD_REQUIRE_CUDA=ON \
     -D CabanaMD_VECTORLENGTH=32 \
     \
     .. ;
@@ -75,12 +71,7 @@ length setting and maximum symmetry function preallocation setting):
 
 ## Optional ArborX neighbor list build
 If using the optional ArborX library (https://github.com/arborx/ArborX),
-the location of the library must be passed to the **Cabana** (not 
-CabanaMD) CMake:
-```
-    -D CMAKE_PREFIX_PATH="$KOKKOS_DIR;$ARBORX_DIR"
-```
-
+it must be enabled in the Cabana build.
 
 ## Build, Test, and Install
 
