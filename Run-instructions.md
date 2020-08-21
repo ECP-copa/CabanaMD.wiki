@@ -1,18 +1,18 @@
 CabanaMD compiles both a library (`CabanaMD`) and an executable (`cbnMD`).
 
 ## Default runs
-A LAMMPS style input file is the only required input. For example, running with the default (serial) Kokkos backend:
+A LAMMPS style input file is the only required input. By default, CabanaMD runs with the default enabled Kokkos backend:
 ```
 export OMP_NUM_THREADS=10
 mpiexec -n 10 build/bin/cbnMD -il input/in.lj
 ```
 
-Both Lennard-Jones (LJ) and Behler-Parrinello style neural network potential (NNP) nickel examples are provided within the repository. For example, running LJ with OpenMP:
+Both Lennard-Jones (LJ) and Behler-Parrinello style neural network potential (NNP) nickel examples are provided within the repository. Kokkos backends that are enabled, but not the default, can also be used with command line flags. For example, running LJ with OpenMP:
 ```
 export OMP_NUM_THREADS=4
 mpiexec -n 10 build/bin/cbnMD -il input/in.lj --device-type OPENMP
 ```
-Or running NNP with CUDA:
+Running NNP with CUDA:
 ```
 mpiexec -n 4 build/bin/cbnMD -il input/in.nnp --device-type CUDA
 ```
@@ -51,6 +51,7 @@ This includes options for data layouts, parallelism, and algorithms. Some option
 ## Run capabilities
 
 ### Interatomic potentials:
+Using `Cabana::neighbor_parallel_for`
  * Lennard-Jones
  * Neural network (Behler-Parrinello)
 
@@ -62,6 +63,7 @@ Using `Cabana::NeighborList`
  * 2D or CSR (compressed sparse row) layouts
 
 ### Integrator
+Using `Kokkos::parallel_for`
  * NVE (constant energy velocity-Verlet)
 
 ### Communication
@@ -75,3 +77,6 @@ Using `Cabana::LinkedCellList`
 ### Input:
  * Restricted LAMMPS input files
  * Command line options
+
+## Restrictions
+While LAMMPS style input files are the main input to CabanaMD, most LAMMPS commands are not available. Warnings and errors are issued for those unsupported commands, but it should be noted that the ordering of LAMMPS commands is not enforced.
