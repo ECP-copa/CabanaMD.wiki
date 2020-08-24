@@ -3,7 +3,6 @@ CabanaMD compiles both a library (`CabanaMD`) and an executable (`cbnMD`).
 ## Default runs
 A LAMMPS style input file is the only required input. By default, CabanaMD runs with the default enabled Kokkos backend:
 ```
-export OMP_NUM_THREADS=10
 mpiexec -n 10 build/bin/cbnMD -il input/in.lj
 ```
 
