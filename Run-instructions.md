@@ -37,7 +37,7 @@ Options:
   --neigh-parallel [TYPE]:  Specify neighbor parallelism and, if applicable, angular neighbor parallelism
                                 (SERIAL, TEAM, TEAM_VECTOR)
   --neigh-type [TYPE]:      Specify Neighbor Routines implementation 
-                                (VERLET_2D, VERLET_CSR, TREE)
+                                (VERLET_2D, VERLET_CSR, TREE_2D, TREE_CSR)
   --dumpbinary [N] [PATH]:  Request that binary output files PATH/output* be generated every N steps
                                 (N = positive integer)
                                 (PATH = location of directory)
