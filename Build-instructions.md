@@ -10,7 +10,7 @@ CabanaMD has the following dependencies:
 |Kokkos     | 3.1.0   | Yes      | Provides portable on-node parallelism
 |Cabana     | master  | Yes      | Performance portable particle algorithms
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
-|HIP        | 3.1+    | No       | Programming model for AMD GPUs
+|HIP        | 3.5+    | No       | Programming model for AMD GPUs
 |ArborX     | master  | No       | Performance portable geometric search
 |libnnp     | 1.0.0   | No       | Neural network potential utilities
 
