@@ -12,13 +12,12 @@ CabanaMD has the following dependencies:
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
 |HIP        | 3.5+    | No       | Programming model for AMD GPUs
 |ArborX     | master  | No       | Performance portable geometric search
-|libnnp     | 1.0.0   | No       | Neural network potential utilities
+|libnnp     | 2.0.1   | No       | Neural network potential
 
 Build Kokkos, followed by Cabana:
 https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
 
-Build instructions are available for both CPU and GPU. Note that Cabana with
-MPI is required.
+Build instructions are available for both CPU and GPU. Note that Cabana must be compiled with Cajita and MPI.
 
 ## CPU Build
 After building Kokkos and Cabana for CPU:
@@ -60,9 +59,11 @@ cmake \
 ```
 
 ## Optional neural network potential build
-If using the optional neural network potential, additional CMake flags for
-the location of the libnnp library (https://github.com/CompPhysVienna/n2p2)
-and enabling the potential are needed (with additional optional vector
+If using the optional neural network potential, the n2p2 library
+(https://github.com/CompPhysVienna/n2p2) must be compiled first (see
+instructions here: https://compphysvienna.github.io/n2p2/Interfaces/if_cabanamd.html)
+Additional CMake flags for the location of the n2p2 library and 
+enabling the potential are needed (with additional optional vector
 length setting and maximum symmetry function preallocation setting):
 ```
     -D N2P2_DIR=$N2P2_DIR \
