@@ -34,7 +34,6 @@ pwd
 cmake \
     -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
     -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
-    -D CabanaMD_VECTORLENGTH=1 \
     \
     .. ;
 make install
@@ -53,9 +52,18 @@ cmake \
     -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
     -D CMAKE_PREFIX_PATH="$CABANA_DIR" \
     -D CMAKE_INSTALL_PREFIX=$CBNMD_INSTALL_DIR \
-    -D CabanaMD_VECTORLENGTH=32 \
     \
     .. ;
+```
+
+## Optional data layouts
+It is possible to change the data layouts of the per-atom properties at compile time.
+This includes the number of properties per Cabana AoSoA and the vector length for each AoSoA; 
+these options are controlled with `CabanaMD_LAYOUT` and `CabanaMD_VECTORLENGTH`, respectively.
+The former must be 1, 2, or 6, while the latter must be an integer power of 2 (either a list with one per AoSoA or one value used for all).
+```
+    -D CabanaMD_LAYOUT=2 \
+    -D CabanaMD_VECTORLENGTH="1;32" \
 ```
 
 ## Optional neural network potential build
@@ -83,7 +91,8 @@ Once configured, build and install CabanaMD with:
    make -j $BUILD_NUM_THREADS
    make install
 ```
-Ensure installation by checking the installed libraries an headers in CABANAMD_INSTALL_DIR. If tests are enable you can run the CabanaMD unit test suite with:
+Ensure installation by checking the installed libraries an headers in CBNMD_INSTALL_DIR. If tests are enable you can run the CabanaMD unit test suite with:
 ```
+cd build
 ctest
 ```
