@@ -28,10 +28,6 @@ Options:
 
   --device-type [TYPE]:     Kokkos device type to run with
                                 (SERIAL, OPENMP, CUDA, HIP)
-  --layout-type [TYPE]:     Number of AoSoA for particle properties
-                                (1AOSOA, 2AOSOA, 6AOSOA)
-  --nnp-layout-type [TYPE]: Number of AoSoA for neural network potential particle properties
-                                (1AOSOA, 3AOSOA)
   --force-iteration [TYPE]: Specify iteration style for force calculations
                                 (NEIGH_FULL, NEIGH_HALF)
   --neigh-parallel [TYPE]:  Specify neighbor parallelism and, if applicable, angular neighbor parallelism
@@ -45,7 +41,7 @@ Options:
                                 (N = positive integer)
                                 (PATH = location of directory)
 ```
-This includes options for data layouts, parallelism, and algorithms. Some options are not allowed or not applicable based on underlying optional libraries (see [Build Instructions](https://github.com/ECP-copa/CabanaMD/wiki/Build-instructions)).
+This includes options for parallelism, and algorithms. Some options are not allowed or not applicable based on underlying optional libraries (see [Build Instructions](https://github.com/ECP-copa/CabanaMD/wiki/Build-instructions)).
 
 ## Run capabilities
 
