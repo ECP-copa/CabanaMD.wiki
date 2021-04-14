@@ -19,6 +19,14 @@ https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
 
 Build instructions are available for both CPU and GPU. Note that Cabana must be compiled with Cajita and MPI.
 
+## Obtaining CabanaMD
+
+Clone the master branch:
+
+```
+   git clone https://github.com/ECP-copa/CabanaMD.git
+```
+
 ## CPU Build
 After building Kokkos and Cabana for CPU:
 ```
